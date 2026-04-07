@@ -10,7 +10,7 @@ import com.example.app.member.model.Member;
 
 @Service
 public class MemberService implements IMemberService {
-	
+
 	@Autowired
 	IMemberRepository memberDao;
 	
@@ -18,29 +18,30 @@ public class MemberService implements IMemberService {
 	public void insertMember(Member member) {
 		memberDao.insertMember(member);
 	}
-	
+
 	@Override
 	public Member selectMember(String userid) {
-	    return memberDao.selectMember(userid);
+		return memberDao.selectMember(userid);
 	}
 
 	@Override
 	public List<Member> selectAllMembers() {
-	    return memberDao.selectAllMembers();
+		return memberDao.selectAllMembers();
 	}
 
 	@Override
 	public void updateMember(Member member) {
-	    memberDao.updateMember(member);
+		memberDao.updateMember(member);
 	}
 
 	@Override
 	public void deleteMember(Member member) {
-	    memberDao.deleteMember(member);
+		memberDao.deleteMember(member);
 	}
 
 	@Override
 	public String getPassword(String userid) {
-	    return memberDao.getPassword(userid);
+		return memberDao.getPassword(userid);
 	}
+
 }

@@ -2,7 +2,6 @@ package com.example.app.config;
 
 import java.util.Locale;
 
-
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,41 +16,43 @@ import com.example.app.common.filter.LoginInterceptor;
 
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
+	
+	@Bean
+	LocaleResolver localeResolver() {
+		SessionLocaleResolver slr = new SessionLocaleResolver();
+		slr.setDefaultLocale(Locale.KOREAN);
+		return slr;
+	}
 
-    @Bean(value="localeResolver")
-    LocaleResolver localeResolver() {
-        SessionLocaleResolver slr = new SessionLocaleResolver();
-        slr.setDefaultLocale(Locale.KOREAN);
-        return slr;
-    }
+	@Bean
+	MessageSource messageSource() {
+		ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();
+		messageSource.setBasenames("i18n/message");
+		messageSource.setDefaultEncoding("UTF-8");
+		return messageSource;
+	}
+	
+	@Bean
+	LocaleChangeInterceptor localeChangeInterceptor() {
+		LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
+		lci.setParamName("lang");
+		return lci;
+	}
 
-    @Bean(value="messageSource")
-    MessageSource messageSource() {
-        ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();
-        messageSource.setBasename("i8n/message");
-        messageSource.setDefaultEncoding("UTF-8");
-        return messageSource;
-    }
+	@Bean
+	LoginInterceptor loginInterceptor() {
+		return new LoginInterceptor();
+	}
+	
+	@Override
+	public void addInterceptors(InterceptorRegistry registry) {
+		registry.addInterceptor(localeChangeInterceptor());
+//		registry.addInterceptor(loginInterceptor())
+//				.addPathPatterns("/file/**")
+//				.addPathPatterns("/board/write/**")
+//				.addPathPatterns("/board/update/**")
+//				.addPathPatterns("/board/reply/**")
+//				.addPathPatterns("/board/delete/**");
+	}
 
-    @Bean(value="localeChangeInterceptor")
-    LocaleChangeInterceptor localeChangeInterceptor() {
-        LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
-        lci.setParamName("lang");
-        return lci;
-    }
-    @Bean
-    LoginInterceptor loginInterceptor() {
-        return new LoginInterceptor();
-    }
-    @Override
-    public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(localeChangeInterceptor());
-        registry.addInterceptor(loginInterceptor())
-            .addPathPatterns("/file/**")
-            .addPathPatterns("/board/write/**")
-            .addPathPatterns("/board/update/**")
-            .addPathPatterns("/board/reply/**")
-            .addPathPatterns("/board/delete/**");
-    }
 }
-

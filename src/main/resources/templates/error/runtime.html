@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html>
-<head></head> 
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{/include/header :: header}"></head> 
 <body>
-<div></div>
+<div th:replace="~{/include/body-header :: bodyHeader}"></div>
 <div class="container">
 <div class="content">
 	<div class="jumbotron">
-		<h2 style="color:red;">${exception}</h2>
-		<p>Failed URL: ${url}</p>
-		<p>    ${ste} 
-		</p>
-		<p><a class="btn btn-primary" href="/">Home</a></p>
+		<h2 style="color:red;">[[${exception}]]</h2>
+		<p>Failed URL: [[${url}]]</p>
+		<th:block th:each="ste : ${stackTrace}">    [[${ste}]] 
+		</th:block>
+		<p><a class="btn btn-primary" th:href="@{/}">Home</a></p>
 	</div>
 </div>
 </div>
-<footer></footer> 
+<footer th:replace="~{/include/footer :: footer}"></footer> 
 </body>
 </html>
